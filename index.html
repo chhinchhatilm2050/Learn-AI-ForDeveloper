@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90-Day Daily AI Study Plan — Full-Stack Web to AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>90-Day AI Engineer Plan</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#day0">Day 0 Basics</a></li>
+        <li><a href="#rhythm">Daily Rhythm</a></li>
+        <li><a href="#roadmap">6-Phase Roadmap</a></li>
+        <li><a href="#curriculum">Lessons &amp; Labs</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+      </ul>
+      <div class="progress-pill" title="Your completed lesson blocks">
+        <span id="progress-label">0 / 27 Done</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Full-Stack Web to AI Engineer</span>
+        <h1>90-Day Daily AI Study Plan</h1>
+        <p class="hero-subtitle">
+          Day-by-day TypeScript &amp; Next.js curriculum at 2 hours per day across 6 core phases.
+          Click any lesson block below to open official theory notes, runnable TypeScript code, and developer docs.
+        </p>
+        <div class="hero-accent-bar"></div>
+        <div class="hero-actions">
+          <a href="#curriculum" class="btn btn-primary">Start Day 1 Lesson</a>
+          <a href="#roadmap" class="btn btn-secondary">Explore 6 Phases</a>
+        </div>
+      </div>
+
+      <!-- 2-Hour Study Timer Widget -->
+      <div class="timer-card">
+        <div class="timer-header">
+          <span class="timer-title">2-Hour Study Timer</span>
+          <div class="timer-mode-tabs">
+            <button class="timer-mode-btn active" data-mode="theory">40m Theory</button>
+            <button class="timer-mode-btn" data-mode="coding">80m Coding</button>
+          </div>
+        </div>
+        <div class="timer-display" id="timer-display">40:00</div>
+        <p class="timer-desc" id="timer-desc">Minutes 00–40: Read official specs &amp; architecture patterns</p>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="timer-toggle">Start Session</button>
+          <button class="btn btn-secondary" id="timer-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Day 0: Beginner AI Cheat Sheet & Setup -->
+  <section class="section" id="day0" style="padding-bottom: 16px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Day 0: AI Basics for Web Developers</h2>
+          <p class="section-subtitle">New to AI? Read these 8 core concepts in plain web-dev terms before starting Day 1.</p>
+        </div>
+      </div>
+
+      <div class="glossary-grid">
+        <div class="glossary-card">
+          <div class="glossary-term">1. LLM &amp; Tokens</div>
+          <div class="glossary-analogy">Think: Autocomplete API on steroids</div>
+          <p>An LLM predicts the next subword ("token" ≈ 4 chars). You pay per input + output token.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">2. Context Window</div>
+          <div class="glossary-analogy">Think: The AI's temporary RAM</div>
+          <p>LLMs have no memory. You send the chat history on every request, up to the context limit.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">3. Zod Structured Output</div>
+          <div class="glossary-analogy">Think: Type-safe JSON API response</div>
+          <p>Forces the AI to reply in strict JSON matching your TypeScript/Zod schema—zero parse errors.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">4. Streaming (SSE)</div>
+          <div class="glossary-analogy">Think: Live typing instead of spinner</div>
+          <p>Next.js pushes tokens one-by-one as they are generated so the UI feels instant.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">5. Embeddings &amp; pgvector</div>
+          <div class="glossary-analogy">Think: Search by meaning, not keywords</div>
+          <p>Converts text into 1,536 numbers so PostgreSQL can find paragraphs with similar meaning.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">6. RAG</div>
+          <div class="glossary-analogy">Think: Open-book exam for the AI</div>
+          <p>Search your PDFs/DB first, paste matching snippets into the prompt, then ask the AI to answer.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">7. Tool Calling &amp; Agents</div>
+          <div class="glossary-analogy">Think: AI that can run your functions</div>
+          <p>The AI asks your server to run a SQL query or API call, reads the result, and loops until done.</p>
+        </div>
+        <div class="glossary-card">
+          <div class="glossary-term">8. MCP Server</div>
+          <div class="glossary-analogy">Think: USB-C port for AI tools</div>
+          <p>Write one TypeScript tool server and plug it into any AI IDE (Cursor, Antigravity, Claude).</p>
+        </div>
+      </div>
+
+      <div class="setup-banner">
+        <h3>Before Day 1: Quick Setup Checklist</h3>
+        <ul class="setup-list">
+          <li><strong>Node.js 20+ &amp; TypeScript:</strong> Verify with <code>node -v</code> in your terminal.</li>
+          <li><strong>API Key:</strong> Create an OpenAI API key (and/or free Google Gemini API key from AI Studio).</li>
+          <li><strong>PostgreSQL (for Phase 2 &amp; 3):</strong> Free cloud Postgres on Neon or Supabase (supports <code>pgvector</code>).</li>
+          <li><strong>Golden Rule:</strong> Never commit <code>.env</code> files or API keys to GitHub.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- The 2-Hour Daily Study Rhythm -->
+  <section class="section" id="rhythm">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">The 2-Hour Daily Study Rhythm</h2>
+          <p class="section-subtitle">40 minutes of theory. 80 minutes of TypeScript code. Ship every 15 days.</p>
+        </div>
+      </div>
+
+      <div class="rhythm-grid">
+        <article class="rhythm-card">
+          <span class="rhythm-badge blue">Minutes 00 – 40</span>
+          <h3>Concept &amp; Docs</h3>
+          <p>Read official specs, LLM API references, Zod schema rules, vector search math, and agentic architecture patterns.</p>
+        </article>
+        <article class="rhythm-card">
+          <span class="rhythm-badge amber">Minutes 41 – 120</span>
+          <h3>Hands-On Coding</h3>
+          <p>Write production TypeScript and Next.js code, wire up streaming UIs, pgvector queries, LangGraph workflows, and MCP servers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-Phase 90-Day Roadmap -->
+  <section class="section" id="roadmap" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">6-Phase 90-Day Roadmap (180 Hours Total)</h2>
+          <p class="section-subtitle">Select a phase card to filter the interactive curriculum and developer lessons below.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid" id="roadmap-grid">
+        <button class="phase-overview-card" data-phase="1">
+          <div class="phase-meta blue">Days 01–15 | 30 Hrs Total</div>
+          <h3>1. LLM APIs</h3>
+          <p>10h theory &amp; 20h TypeScript SDK calls, Zod JSON outputs, and multi-provider routing.</p>
+        </button>
+        <button class="phase-overview-card" data-phase="2">
+          <div class="phase-meta blue">Days 16–30 | 30 Hrs Total</div>
+          <h3>2. Vercel AI SDK</h3>
+          <p>10h specs &amp; 20h streaming Next.js chat UIs with <code>useChat</code> and Postgres persistence.</p>
+        </button>
+        <button class="phase-overview-card" data-phase="3">
+          <div class="phase-meta blue">Days 31–45 | 30 Hrs Total</div>
+          <h3>3. RAG Systems</h3>
+          <p>10h theory &amp; 20h PDF parsing, embeddings, and <code>pgvector</code> semantic search.</p>
+        </button>
+        <button class="phase-overview-card" data-phase="4">
+          <div class="phase-meta amber">Days 46–60 | 30 Hrs Total</div>
+          <h3>4. Tool Calling</h3>
+          <p>10h schemas &amp; 20h SQL tool execution loops with Generative UI React cards.</p>
+        </button>
+        <button class="phase-overview-card" data-phase="5">
+          <div class="phase-meta amber">Days 61–75 | 30 Hrs Total</div>
+          <h3>5. LangGraph.js</h3>
+          <p>10h state graphs &amp; 20h stateful TypeScript agents with human-in-the-loop.</p>
+        </button>
+        <button class="phase-overview-card" data-phase="6">
+          <div class="phase-meta amber">Days 76–90 | 30 Hrs Total</div>
+          <h3>6. MCP Servers</h3>
+          <p>10h protocol &amp; 20h custom TypeScript Model Context Protocol servers &amp; IDE wiring.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Curriculum & Lessons -->
+  <section class="section" id="curriculum" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Curriculum &amp; Developer Lessons</h2>
+          <p class="section-subtitle">Click <strong>Open Lesson</strong> on any block to study the full TypeScript tutorial and official docs.</p>
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All 6 Phases</button>
+        <button class="filter-tab" data-filter="1">Phase 1: LLM APIs</button>
+        <button class="filter-tab" data-filter="2">Phase 2: Vercel AI SDK</button>
+        <button class="filter-tab" data-filter="3">Phase 3: RAG &amp; pgvector</button>
+        <button class="filter-tab" data-filter="4">Phase 4: Tool Calling</button>
+        <button class="filter-tab" data-filter="5">Phase 5: LangGraph.js</button>
+        <button class="filter-tab" data-filter="6">Phase 6: MCP Servers</button>
+      </div>
+
+      <!-- Populated dynamically by app.js -->
+      <div id="curriculum-container"></div>
+
+      <!-- Midpoint Milestone -->
+      <div class="midpoint-banner">
+        <div class="midpoint-number">90 HRS</div>
+        <h3>Midpoint Milestone: Day 45 — 3 Production-Ready Full-Stack AI Projects Shipped</h3>
+        <p>Ready to transition from retrieval apps to autonomous tool-calling agents and MCP integrations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Completed 90-Day Portfolio -->
+  <section class="section" id="portfolio" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Your Completed 90-Day Portfolio</h2>
+          <p class="section-subtitle">Five production-grade AI engineering projects shipped over 90 days.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-card">
+          <span class="portfolio-day">Day 15</span>
+          <h4>1. Structured CLI Assistant</h4>
+          <p class="section-subtitle" style="font-size:0.85rem;">Multi-provider TypeScript CLI enforcing strict Zod JSON schemas &amp; retry logic.</p>
+        </div>
+        <div class="portfolio-card">
+          <span class="portfolio-day">Day 30</span>
+          <h4>2. Streaming Next.js Chat App</h4>
+          <p class="section-subtitle" style="font-size:0.85rem;">Real-time <code>streamText</code> + <code>useChat</code> interface with PostgreSQL thread persistence.</p>
+        </div>
+        <div class="portfolio-card">
+          <span class="portfolio-day">Day 45</span>
+          <h4>3. RAG "Chat with PDF" App</h4>
+          <p class="section-subtitle" style="font-size:0.85rem;">PDF chunking, OpenAI embeddings, <code>pgvector</code> HNSW search, and inline citations.</p>
+        </div>
+        <div class="portfolio-card">
+          <span class="portfolio-day amber">Day 60</span>
+          <h4>4. SQL E-Commerce Assistant</h4>
+          <p class="section-subtitle" style="font-size:0.85rem;">Zod tool-calling execution loops rendering dynamic React Generative UI cards.</p>
+        </div>
+        <div class="portfolio-card">
+          <span class="portfolio-day amber">Day 90</span>
+          <h4>5. LangGraph Support Agent &amp; MCP</h4>
+          <p class="section-subtitle" style="font-size:0.85rem;">Human-in-the-loop StateGraph triage agent + custom GitHub &amp; file MCP server.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lesson Modal -->
+  <div class="modal-backdrop" id="lesson-modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow" id="modal-eyebrow">Phase 1 • D1–D3</div>
+          <h2 id="modal-title">Lesson Title</h2>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close lesson">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Day 1 Starts Today:</strong> 2 Hours a Day to Full-Stack AI Engineer • 40m Theory • 80m TypeScript Code • Ship Every 15 Days.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
